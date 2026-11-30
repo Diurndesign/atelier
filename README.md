@@ -34,6 +34,7 @@ Sans compte, les favoris restent dans le navigateur et sont ajoutés au compte �
 - `index.html` : structure des onglets
 - `style.css` : styles
 - `js/data.js` : contenus (artistes, lexique, symbolique, références, polices)
+- `js/data8.js` : logos, « Créer un logo » (étapes, recherche, test final, livraison)
 - `js/app.js` : logique (onglets, comptes, favoris, outils, images Wikimedia Commons)
 
 Pour ajouter un artiste : une ligne dans `WEB`, `GRA`, `ART` ou `DES` de `js/data.js`.

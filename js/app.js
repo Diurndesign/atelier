@@ -323,7 +323,25 @@ function renderLogos(){loadFont('Bodoni Moda');
   $('#consBox').innerHTML=`<svg viewBox="0 0 600 300" role="img" aria-label="Construction d'un logo"><g class="lg-c" stroke="#ff1fa9" fill="none" stroke-width="1"><path d="M0 150H600M190 40V260M235 40V260" stroke-dasharray="5 4"/><circle cx="190" cy="150" r="50"/><circle cx="235" cy="150" r="50"/><circle cx="212.5" cy="150" r="22.5"/><path d="M290 100H560M290 172H560" stroke-dasharray="5 4"/></g>${mark(190,150,50)}<text x="300" y="172" font-family="Archivo" font-weight="800" font-size="72" textLength="240" lengthAdjust="spacingAndGlyphs" fill="currentColor">nuance</text><g class="lg-z"><rect x="90" y="50" width="500" height="200" fill="none" stroke="#0094ff" stroke-width="2" stroke-dasharray="8 6"/><rect x="140" y="100" width="400" height="100" fill="none" stroke="#0094ff" stroke-width="1" opacity=".5"/><path d="M90 225H140" stroke="#0094ff" stroke-width="2"/><text x="115" y="243" text-anchor="middle" font-size="16" font-weight="800" fill="#0094ff">x</text><path d="M565 50V100" stroke="#0094ff" stroke-width="2"/><text x="574" y="80" font-size="16" font-weight="800" fill="#0094ff">x</text></g><g class="lg-m"><path d="M140 276H540" stroke="currentColor" stroke-width="1.5"/><path d="M140 270V282M540 270V282" stroke="currentColor" stroke-width="1.5"/><text x="340" y="268" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">mini : 24 px écran · 15 mm impression</text></g></svg>`;
   const D=[["Couleur","#ffffff",null],["Noir","#ffffff","#111"],["Négatif","#111111","#fff"],["Sur couleur","#1f3fd1","#fff"],["Symbole seul","#ffffff","sym"],["Vertical","#f2f0eb","vert"]];
   $('#decl').innerHTML=D.map(([n,bg,m])=>{let g;if(m==='sym')g=mark(84,60,26);else if(m==='vert')g=`${mark(88,44,20)}<text x="100" y="98" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="24" fill="#111">nuance</text>`;else if(m)g=`<circle cx="40" cy="60" r="18" fill="${m}"/><circle cx="56" cy="60" r="18" fill="${m}" fill-opacity=".6"/><text x="82" y="70" font-family="Archivo" font-weight="800" font-size="28" fill="${m}">nuance</text>`;else g=`${mark(40,60,18)}<text x="82" y="70" font-family="Archivo" font-weight="800" font-size="28" fill="#111">nuance</text>`;return `<figure><svg viewBox="0 0 200 120" role="img" aria-label="Déclinaison ${n}"><rect width="200" height="120" fill="${bg}"/>${g}</svg><figcaption>${n}</figcaption></figure>`}).join('')}
-onShow.logos=renderLogos;
+/* créer un logo : méthode, recherche, test, livraison (données dans data8.js) */
+const LOGO_CK='atelier-logo-test';
+function renderLogoMethod(){loadFont('Caveat');
+  $('#loSteps').innerHTML=LOGO_STEPS.map(x=>`<li><h4>${x[0]}</h4><p>${x[1]}</p><p class="small"><b>Livrable : </b>${x[2]}</p></li>`).join('');
+  $('#loRech').innerHTML=LOGO_RECH.map(r=>`<div class="rule"><h4>${r[0]}</h4><p class="small" style="margin-bottom:10px">${r[1]}</p><ul class="qbrief">${r[2].map(c=>`<li>${c}</li>`).join('')}</ul></div>`).join('');
+  $('#loBrief').innerHTML=LOGO_BRIEF.map(q=>`<li>${q}</li>`).join('');
+  $('#loQual').innerHTML=LOGO_QUAL.map(q=>`<p class="do"><b>${q[0]}.</b> ${q[1]}</p>`).join('');
+  $('#loErr').innerHTML=LOGO_ERR.map(e=>`<p class="dont">${e}</p>`).join('');
+  $('#loLiv').innerHTML=LOGO_LIV.map(r=>`<tr><td data-l="Version"><b>${r[0]}</b></td><td data-l="Format">${r[1]}</td><td data-l="Pour">${r[2]}</td></tr>`).join('');
+  renderLogoTest()}
+function renderLogoTest(){const st=store.get(LOGO_CK,{});const half=Math.ceil(LOGO_TEST.length/2);
+  const fs=(title,from,to)=>`<fieldset><legend>${title}</legend>${LOGO_TEST.slice(from,to).map((it,i)=>{const k=from+i;return `<label><input type="checkbox" data-lt="${k}"${st[k]?' checked':''}><span>${esc(it)}</span></label>`}).join('')}</fieldset>`;
+  $('#loTest').innerHTML=fs('Forme et lisibilité',0,half)+fs('Sens et vérifications',half,LOGO_TEST.length);
+  $('#loScore').textContent=Object.keys(st).length+' / '+LOGO_TEST.length}
+$('#loTest').addEventListener('change',e=>{const k=e.target.dataset.lt;if(k===undefined)return;const st=store.get(LOGO_CK,{});if(e.target.checked)st[k]=1;else delete st[k];store.set(LOGO_CK,st);$('#loScore').textContent=Object.keys(st).length+' / '+LOGO_TEST.length});
+$('#loReset').onclick=()=>{store.del(LOGO_CK);renderLogoTest()};
+$('#loBriefCopy').onclick=()=>copy(LOGO_BRIEF.map((q,i)=>(i+1)+'. '+q).join('\n'),'Questions copiées');
+$('#loTabs').addEventListener('click',e=>{const b=e.target.closest('[data-lo]');if(!b)return;$$('#loTabs .btn').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.lop').forEach(p=>p.hidden=p.id!=='lo-'+b.dataset.lo)});
+onShow.logos=()=>{renderLogos();renderLogoMethod()};
 $$('[data-lg]').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);$('#consBox').classList.toggle('show-'+b.dataset.lg,on)});
 
 /* ---------- typo ---------- */
@@ -786,6 +804,13 @@ function buildIdx(){const I=[];const add=(t,s,k,f,x='')=>I.push({t,s,k,f,n:norm(
   ETAPES.forEach(e=>add(e[0],'Méthode de projet · '+e[1],'Méthode',()=>go('methode',sub('[data-mt="projet"]'))));
   add('Check-list de mise en ligne','Méthode · avant de publier un site','Outil',()=>go('methode',sub('[data-mt="check"]')));
   add('Questions du brief','Méthode · à poser au client','Outil',()=>go('methode',sub('[data-mt="projet"]')));
+  const lo=sub('[data-lo="creer"]');
+  add('Créer un logo','Logos · les 8 étapes, de la recherche à la livraison','Logo',()=>go('logos',lo));
+  LOGO_STEPS.forEach(e=>add(e[0],'Créer un logo · '+e[1],'Logo',()=>go('logos',lo)));
+  LOGO_RECH.forEach(r=>add(r[0],'Créer un logo · '+r[1],'Logo',()=>go('logos',lo),r[2].join(' ')));
+  add('Test du logo','Logos · check-list avant de présenter un logo','Outil',()=>go('logos',lo));
+  add('Questions avant de créer un logo','Logos · le brief d\'un logo','Outil',()=>go('logos',lo));
+  add('Livrer un logo','Logos · versions et formats de fichiers (SVG, PNG, PDF…)','Logo',()=>go('logos',lo));
   GAMES.forEach(g=>add(g[0],'Jeu de code · '+g[4],'Code',()=>go('code')));
   return I}
 const KORD=['Rubrique','Outil','Logiciel','Artiste','Lexique','UI / UX','Impression','IA','Droit','Certification','Couleur','Forme','Nombre','Mots','Police','Notion','Méthode','Code','Ressource'];

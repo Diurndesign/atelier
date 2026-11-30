@@ -501,3 +501,10 @@ kbd{display:inline-block;font:700 13px/1 ui-monospace,SFMono-Regular,Menlo,Conso
 .cc{border-top:6px solid var(--c);background:var(--panel);border-radius:0 0 12px 12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;font-size:14px}.cc b{font-size:18px}
 @media (max-width:1000px){.ccs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.ccs{grid-template-columns:minmax(0,1fr)}}
+
+/* logos : créer un logo */
+.lsteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.lsteps figure{margin:0}
+.lsteps svg{display:block;width:100%;height:auto;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.lsteps figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+@media (max-width:640px){.lsteps{grid-template-columns:minmax(0,1fr)}}

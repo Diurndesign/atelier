@@ -196,8 +196,45 @@
 
 <!-- ================= LOGOS ================= -->
 <section class="tab band" id="t-logos" hidden><div class="wrap">
-  <div class="head"><div><h2>Logos : familles et construction</h2>
-  <p class="lead" style="margin-top:10px">Huit grandes familles de logos (dessinées ici avec des marques inventées), puis l'anatomie d'un logo : construction, zone de protection, déclinaisons.</p></div></div>
+  <div class="head"><div><h2>Logos</h2>
+  <p class="lead" style="margin-top:10px">Comment on crée un logo, de la recherche à la livraison, puis les grandes familles de logos et l'anatomie d'un logo : construction, zone de protection, déclinaisons.</p></div></div>
+  <div class="seg" id="loTabs" role="tablist" style="margin-bottom:28px"><button class="btn" data-lo="creer" aria-pressed="true">Créer un logo</button><button class="btn" data-lo="familles" aria-pressed="false">Familles et construction</button></div>
+
+  <div class="lop" id="lo-creer">
+    <p class="lead" style="margin-bottom:24px">Un bon logo ne sort pas d'un coup de génie : il sort d'une méthode. L'essentiel du travail se fait avant d'ouvrir Illustrator : comprendre la marque, chercher, dessiner beaucoup, puis choisir.</p>
+    <h3 style="margin-bottom:16px">Les 8 étapes</h3>
+    <ol class="steps8" id="loSteps"></ol>
+
+    <div class="sec"><h3 style="margin-bottom:6px">La recherche, concrètement</h3><p class="small" style="margin-bottom:16px">C'est l'étape que les débutants sautent, et c'est elle qui fait la différence.</p><div class="grid3" id="loRech"></div></div>
+
+    <div class="sec rule"><h3 style="margin-bottom:6px">Un exemple : Fournil Rivage</h3>
+      <p style="max-width:68ch">Une boulangerie artisanale au bord de mer, à Nice (marque inventée). Les trois adjectifs du brief : <b>artisanal, chaleureux, méditerranéen</b>. Le benchmark montre des épis de blé et des moulins partout : on les évite. Sur la carte mentale, « pain » mène à « croûte » puis à « grigne » (l'entaille sur le pain) ; « mer » mène à « vague ». L'idée : des grignes qui dessinent des vagues.</p>
+      <div class="lsteps">
+        <figure><svg viewBox="0 0 200 150" role="img" aria-label="Croquis du logo Fournil Rivage"><path d="M51 92C49 64 70 47 100 46C131 45 151 64 150 92Z" fill="none" stroke="#8a8a8a" stroke-width="1.6"/><path d="M48 93C50 61 72 44 101 44C129 46 153 66 152 91" fill="none" stroke="#8a8a8a" stroke-width="1"/><path d="M46 93H154" stroke="#8a8a8a" stroke-width="1.4"/><path d="M63 79q9 -9 19 -1t19 0t19 0t18 0M71 62q7 -7 15 0t15 -1t15 0t14 1" fill="none" stroke="#8a8a8a" stroke-width="1.8" stroke-linecap="round"/><text x="12" y="28" font-family="Caveat,cursive" font-size="19" fill="#e4002b">grigne = vague ?</text><path d="M84 32Q96 40 98 56M93 51L98 57L101 50" fill="none" stroke="#e4002b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="160" y="124" text-anchor="end" font-family="Caveat,cursive" font-size="17" fill="#8a8a8a">rivage</text></svg><figcaption><b>1. Croquis.</b> Au crayon, l'idée est notée avant d'être belle.</figcaption></figure>
+        <figure><svg viewBox="0 0 200 150" role="img" aria-label="Construction du logo Fournil Rivage"><g stroke="#ff1fa9" fill="none" stroke-width="1"><path d="M20 92H180M100 30V100M40 61H160M40 78H160M50 92V40M150 92V40" stroke-dasharray="4 3"/><circle cx="77.5" cy="61" r="7.5"/><circle cx="92.5" cy="61" r="7.5"/><circle cx="107.5" cy="61" r="7.5"/><circle cx="122.5" cy="61" r="7.5"/></g><path d="M50 92A50 46 0 0 1 150 92Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M70 61q7.5 -7 15 0t15 0t15 0t15 0M62 78q9.5 -8 19 0t19 0t19 0t19 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><text x="100" y="130" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="26" fill="currentColor">rivage</text></svg><figcaption><b>2. Construction.</b> Une ellipse, une ligne de base, des vagues de même rythme. En noir d'abord.</figcaption></figure>
+        <figure><svg viewBox="0 0 200 150" role="img" aria-label="Logo final Fournil Rivage"><path d="M50 92A50 46 0 0 1 150 92Z" fill="#ff6a13"/><path d="M70 61q7.5 -7 15 0t15 0t15 0t15 0M62 78q9.5 -8 19 0t19 0t19 0t19 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><text x="100" y="130" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="26" fill="currentColor">rivage</text><text x="100" y="145" text-anchor="middle" font-family="Archivo" font-weight="600" font-size="8.5" letter-spacing="3" fill="currentColor" opacity=".6">FOURNIL · NICE</text></svg><figcaption><b>3. Final.</b> Une seule couleur chaude (la croûte, le soleil), une typo pleine et ronde.</figcaption></figure>
+      </div>
+      <p class="small" style="margin-top:12px">Une forme, deux lectures (un pain et la mer) : c'est ce qu'on appelle une double lecture. Elle rend un logo mémorable.</p>
+    </div>
+
+    <div class="grid2 sec">
+      <div class="rule"><h3 style="margin-bottom:10px">Les questions à poser avant de dessiner</h3><ol class="qbrief" id="loBrief"></ol><button class="btn sm" id="loBriefCopy" style="margin-top:12px">Copier les questions</button></div>
+      <div class="rule"><h3 style="margin-bottom:10px">Pourquoi trois adjectifs ?</h3><p>Ils servent de boussole pendant tout le projet. Devant chaque idée, on se demande : est-ce qu'elle dit bien ces trois mots ? Sinon, on la met de côté, même si elle est jolie.</p><p>Ils servent aussi à présenter : le client ne choisit plus selon ses goûts, mais selon ce qu'il a validé au départ.</p><p class="small">Pour trouver des mots et des couleurs qui vont ensemble : <a href="#symbolique">onglet Symbolique</a>.</p></div>
+    </div>
+
+    <div class="grid2 sec">
+      <div class="rcard"><h4 style="margin-bottom:10px">Ce qui fait un bon logo</h4><div id="loQual"></div></div>
+      <div class="rcard"><h4 style="margin-bottom:10px">Les erreurs de débutant</h4><div id="loErr"></div></div>
+    </div>
+
+    <div class="sec"><div class="head" style="margin-bottom:12px"><div><h3>Le test final</h3><p class="lead" style="margin-top:6px">Avant de présenter, cochez tout : vos coches restent enregistrées sur cet appareil.</p></div><div class="seg"><span class="result" id="loScore"></span><button class="btn sm" id="loReset">Tout décocher</button></div></div><div class="checks" id="loTest"></div></div>
+
+    <div class="sec rule"><h3 style="margin-bottom:12px">Ce qu'on livre au client</h3><div class="scroll"><table class="tstack"><thead><tr><th>Version</th><th>Format</th><th>Pour</th></tr></thead><tbody id="loLiv"></tbody></table></div>
+      <p class="small" style="margin-top:10px">Le JPG est à éviter pour un logo : pas de fond transparent et une perte de qualité. Le client protège ensuite sa marque (nom et logo) en la déposant à l'INPI. Plus de détails dans les onglets <a href="#methode">Méthode</a> et <a href="#ia">IA &amp; droit d'auteur</a>.</p>
+      <p class="small">Pour aller plus loin : <a href="https://www.figma.com/fr-fr/resource-library/comment-concevoir-un-logo/" target="_blank" rel="noopener">Comment concevoir un logo, Figma (FR)</a>.</p></div>
+  </div>
+
+  <div class="lop" id="lo-familles" hidden>
   <div class="lt" id="lt"></div>
   <div class="sec rule"><div class="cons">
     <div class="show-c show-z show-m" id="consBox"></div>
@@ -214,6 +251,7 @@
     <div class="rule"><h4>Placer un logo sur une affiche</h4><p class="small">En bas à droite (fin de la lecture en Z) ou en haut à gauche pour une marque qui signe. Aligné sur la grille et les marges.</p></div>
     <div class="rule"><h4>Les partenaires</h4><p class="small">Un bandeau en bas, logos à hauteur visuelle égale (pas largeur égale), en monochrome si les couleurs se battent.</p></div>
     <div class="rule"><h4>Le test du logo</h4><p class="small">Reconnaissable en noir et blanc, en 16 px (favicon), brodé sur un t-shirt et de loin. Sinon, il est trop compliqué.</p></div>
+  </div>
   </div>
 </div></section>
 
@@ -499,6 +537,7 @@
 <script src="js/data5.js"></script>
 <script src="js/data6.js"></script>
 <script src="js/data7.js"></script>
+<script src="js/data8.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
